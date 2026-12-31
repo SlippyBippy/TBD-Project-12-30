@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://br2svqapwt21r"
+
+[deps]
+
+files=["res://docs/benchmarks/m1_cloud_cpu.enemies.translation", "res://docs/benchmarks/m1_cloud_cpu.frame.translation", "res://docs/benchmarks/m1_cloud_cpu.frame.translation", "res://docs/benchmarks/m1_cloud_cpu.frame.translation", "res://docs/benchmarks/m1_cloud_cpu.step.translation", "res://docs/benchmarks/m1_cloud_cpu.step.translation", "res://docs/benchmarks/m1_cloud_cpu.step.translation", "res://docs/benchmarks/m1_cloud_cpu.end.translation"]
+
+source_file="res://docs/benchmarks/m1_cloud_cpu.csv"
+dest_files=["res://docs/benchmarks/m1_cloud_cpu.enemies.translation", "res://docs/benchmarks/m1_cloud_cpu.frame.translation", "res://docs/benchmarks/m1_cloud_cpu.frame.translation", "res://docs/benchmarks/m1_cloud_cpu.frame.translation", "res://docs/benchmarks/m1_cloud_cpu.step.translation", "res://docs/benchmarks/m1_cloud_cpu.step.translation", "res://docs/benchmarks/m1_cloud_cpu.step.translation", "res://docs/benchmarks/m1_cloud_cpu.end.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

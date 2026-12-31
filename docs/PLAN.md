@@ -28,14 +28,14 @@ Dependencies point downward only: view and input know about the simulation, neve
 
 ## Tasks
 ### 1. Swarm proof
-- [ ] Documents, project setup, test runner
-- [ ] Simulation core: commands, tick, events, damage
-- [ ] Grey-box arena and walkability grid
-- [ ] Player: walk, sprint, crouch, jump, look
-- [ ] Assault rifle with recoil, reload, placeholder effects
-- [ ] Runners and a simple fair spawner
-- [ ] Debug overlay and commands
-- [ ] Swarm benchmark and decision
+- [x] Documents, project setup, test runner
+- [x] Simulation core: commands, tick, events, damage
+- [x] Grey-box arena and walkability grid
+- [x] Player: walk, sprint, crouch, jump, look
+- [x] Assault rifle with recoil, reload, placeholder effects
+- [x] Runners and a simple fair spawner
+- [x] Debug overlay and commands
+- [x] Swarm benchmark and decision
 
 ### 2. Core fun (PC)
 - [ ] Measure FPS on real hardware at 200 and 300 enemies

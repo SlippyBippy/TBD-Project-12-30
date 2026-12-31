@@ -170,3 +170,18 @@ func test_killing_keeps_arrays_consistent() -> void:
 	assert_eq(swarm.pos[swarm.index_of(last)], Vector3(3.0, 0.0, 1.0))
 	swarm.clear()
 	assert_eq(swarm.pos.size(), 0)
+
+
+func test_crowd_never_enters_the_targets_space() -> void:
+	var swarm := make_swarm(make_grid())
+	for i in 60:
+		swarm.spawn(0, Vector3(2.0 + i % 10, 0.0, 2.0 + i / 10))
+	var target := Vector3(15.0, 0.0, 15.0)
+	var closest := INF
+	var hits := 0
+	for tick in 600:
+		hits += swarm.step(DT, [0], [target]).size()
+		for i in swarm.count:
+			closest = minf(closest, swarm.pos[i].distance_to(target))
+	assert_gt(closest, swarm.defs[0].standoff - 0.25)
+	assert_gt(hits, 20, "they must still reach far enough to attack")

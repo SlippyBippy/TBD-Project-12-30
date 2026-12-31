@@ -20,10 +20,12 @@ extends Resource
 @export var acceleration: float = 28.0
 @export var climb_speed: float = 4.0
 @export var separation: float = 1.15
+## Closest an enemy's center may get to its target. Keep below attack_range.
+@export var standoff: float = 1.4
 
 @export_group("Attack")
 @export var attack_damage: float = 9.0
-@export var attack_range: float = 1.7
+@export var attack_range: float = 1.9
 @export var attack_windup: float = 0.28
 @export var attack_cooldown: float = 0.9
 

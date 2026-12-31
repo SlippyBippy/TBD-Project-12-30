@@ -76,6 +76,7 @@ func _ramp(edge: Vector3, length: float, height: float, wide: float, along_z: bo
 	shape.points = PackedVector3Array([a, b, c, a + side, b + side, c + side])
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
 	for v: Vector3 in [c, b, b + side, c, b + side, c + side, a, c, b, a + side, b + side, c + side]:
 		tool.add_vertex(v)
 	tool.generate_normals()

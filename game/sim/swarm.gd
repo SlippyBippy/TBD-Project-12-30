@@ -106,7 +106,7 @@ func step(dt: float, target_ids: PackedInt32Array, target_pos: PackedVector3Arra
 		if not staggered or (_tick + ids[i]) % _think_interval(i, target_pos) == 0:
 			_think(i, target_pos)
 		_attack(i, dt, target_ids, target_pos, strikes)
-		_move(i, dt)
+		_move(i, dt, target_pos)
 	return strikes
 
 
@@ -174,7 +174,7 @@ func _think(i: int, target_pos: PackedVector3Array) -> void:
 	var def := defs[types[i]]
 	var goal := target_pos[best]
 	var chase := Vector3(goal.x - p.x, 0.0, goal.z - p.z)
-	var arrived := best_d < pow(def.attack_range * 0.75, 2.0)
+	var arrived := best_d < pow(def.standoff + 0.1, 2.0)
 	if best_d > DIRECT_CHASE_RANGE * DIRECT_CHASE_RANGE or not grid.line_walkable(p, goal):
 		var cell := grid.cell_at(p.x, p.z)
 		var ahead := field.next_cell(cell)
@@ -254,7 +254,7 @@ func _attack(i: int, dt: float, target_ids: PackedInt32Array, target_pos: Packed
 		attack_timer[i] = def.attack_windup
 
 
-func _move(i: int, dt: float) -> void:
+func _move(i: int, dt: float, target_pos: PackedVector3Array) -> void:
 	var def := defs[types[i]]
 	var p := pos[i]
 	var v := vel[i]
@@ -265,20 +265,43 @@ func _move(i: int, dt: float) -> void:
 	elif states[i] == State.WINDUP:
 		want *= 0.3
 	var planar := Vector3(v.x, 0.0, v.z).move_toward(want, def.acceleration * dt)
+	# Back out of the target's space, even against the crowd, so enemies never fill the camera.
+	# This shifts position only; feeding it into velocity would fling them out of reach.
+	var shift_x := 0.0
+	var shift_z := 0.0
+	var t := _target[i]
+	if t >= 0 and t < target_pos.size():
+		var goal := target_pos[t]
+		var ax := p.x - goal.x
+		var az := p.z - goal.z
+		var d2 := ax * ax + az * az
+		if d2 < def.standoff * def.standoff and absf(p.y - goal.y) < def.height + 0.9:
+			var d := sqrt(d2)
+			if d < 0.01:
+				ax = 0.01
+				d = 0.01
+			var inward := minf((planar.x * ax + planar.z * az) / d, 0.0)
+			planar.x -= inward * ax / d
+			planar.z -= inward * az / d
+			var out := minf((def.standoff - d) / dt, 9.0) / d
+			shift_x = ax * out
+			shift_z = az * out
 	var heights := grid.heights
 	var climbing := false
 	# Each axis is tested on its own, so enemies slide along walls.
-	if planar.x != 0.0:
-		var nx := p.x + planar.x * dt
-		var rise := heights[grid.cell_at(nx + signf(planar.x) * def.radius * 0.8, p.z)] - p.y
+	var go_x := planar.x + shift_x
+	if go_x != 0.0:
+		var nx := p.x + go_x * dt
+		var rise := heights[grid.cell_at(nx + signf(go_x) * def.radius * 0.8, p.z)] - p.y
 		if rise > grid.max_step:
 			climbing = rise <= grid.max_climb
 			planar.x = 0.0
 		else:
 			p.x = nx
-	if planar.z != 0.0:
-		var nz := p.z + planar.z * dt
-		var rise := heights[grid.cell_at(p.x, nz + signf(planar.z) * def.radius * 0.8)] - p.y
+	var go_z := planar.z + shift_z
+	if go_z != 0.0:
+		var nz := p.z + go_z * dt
+		var rise := heights[grid.cell_at(p.x, nz + signf(go_z) * def.radius * 0.8)] - p.y
 		if rise > grid.max_step:
 			climbing = climbing or rise <= grid.max_climb
 			planar.z = 0.0
