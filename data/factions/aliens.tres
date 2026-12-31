@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FactionDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/faction_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/enemy_def.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/runner.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"aliens"
+display_name = "Aliens"
+enemies = Array[ExtResource("2")]([ExtResource("3")])
+spawn_weights = PackedFloat32Array(1)
